@@ -1,0 +1,6 @@
+{
+  "name": "ZevoraTech — Elevate Your Everyday Sound",
+  "description": "Luxury online electronics and accessories store offering precision AirPods, wireless earbuds, GaN fast chargers, braided charging cables, and mobile accessories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

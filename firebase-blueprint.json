@@ -1,0 +1,476 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Product category for ZevoraTech storefront",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Category display name"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9\\-]+$",
+          "description": "URL-friendly category slug"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Short category description"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500000,
+          "description": "Optional category cover image URL or compressed HD data URI"
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "Sort order in navigation and storefront"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": ["name", "slug", "description", "displayOrder", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "ZevoraTech audio, charging, or accessory product",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Product title"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[a-z0-9\\-]+$",
+          "description": "URL-friendly product slug"
+        },
+        "categoryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Referenced category document ID"
+        },
+        "categoryName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Denormalized category display name"
+        },
+        "price": {
+          "type": "number",
+          "description": "Selling price"
+        },
+        "compareAtPrice": {
+          "type": "number",
+          "description": "Optional original price before discount"
+        },
+        "stock": {
+          "type": "number",
+          "description": "Available inventory units"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000,
+          "description": "Detailed product description"
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500000,
+          "description": "Primary HD product image URL or compressed image data URI"
+        },
+        "images": {
+          "type": "array",
+          "description": "Optional bounded gallery of up to 6 product image URLs"
+        },
+        "photoCount": {
+          "type": "number",
+          "description": "Total number of product photos including HD subcollection gallery"
+        },
+        "specs": {
+          "type": "array",
+          "description": "Bounded list of product specification lines (Label: Value)"
+        },
+        "isFeatured": {
+          "type": "boolean",
+          "description": "Featured on homepage"
+        },
+        "isBestSeller": {
+          "type": "boolean",
+          "description": "Highlighted in Best Sellers"
+        },
+        "isNewArrival": {
+          "type": "boolean",
+          "description": "Highlighted in New Arrivals"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        }
+      },
+      "required": [
+        "name",
+        "slug",
+        "categoryId",
+        "categoryName",
+        "price",
+        "stock",
+        "description",
+        "imageUrl",
+        "specs",
+        "isFeatured",
+        "isBestSeller",
+        "isNewArrival",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProductGalleryImage": {
+      "title": "ProductGalleryImage",
+      "description": "Full HD product gallery photo stored in product gallery subcollection",
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800000,
+          "description": "Full HD image URL or WebP/JPEG data URI"
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display order in product gallery (0 is cover)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": ["url", "sortOrder", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order placed through WhatsApp checkout",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated Firebase UID of the customer who placed the order"
+        },
+        "userEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Authenticated email address of the customer"
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$",
+          "description": "Human-readable order code"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Customer full name"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 30,
+          "description": "Customer phone / WhatsApp number"
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Delivery city"
+        },
+        "address": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400,
+          "description": "Complete delivery address"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Optional delivery notes"
+        },
+        "itemsSummary": {
+          "type": "array",
+          "description": "Bounded list of ordered line item summaries"
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Order subtotal"
+        },
+        "shippingFee": {
+          "type": "number",
+          "description": "Shipping fee"
+        },
+        "total": {
+          "type": "number",
+          "description": "Order total"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Confirmed", "Shipped", "Delivered", "Cancelled"],
+          "description": "Order fulfillment status"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "customerName",
+        "phone",
+        "city",
+        "address",
+        "itemsSummary",
+        "subtotal",
+        "shippingFee",
+        "total",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified customer review submitted on ZevoraTech",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Reviewed product ID"
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Reviewed product name"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Reviewer display name"
+        },
+        "rating": {
+          "type": "number",
+          "description": "Star rating from 1 to 5"
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 800,
+          "description": "Review text"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": ["productId", "productName", "authorName", "rating", "comment", "createdAt"]
+    },
+    "Subscriber": {
+      "title": "Subscriber",
+      "description": "Newsletter email subscriber",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Subscriber email address"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Customer inquiry submitted via Contact Us page",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Sender name"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Sender email"
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Inquiry subject"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000,
+          "description": "Inquiry message body"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Replied"],
+          "description": "Message status"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": ["name", "email", "subject", "message", "status", "createdAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public ZevoraTech storefront configuration editable by admin",
+      "type": "object",
+      "properties": {
+        "whatsappNumber": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "WhatsApp business phone number (digits with country code)"
+        },
+        "supportEmail": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Public customer support email"
+        },
+        "businessAddress": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Store location or dispatch city"
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Instagram profile URL"
+        },
+        "facebookUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Facebook page URL"
+        },
+        "currencySymbol": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
+          "description": "Display currency symbol"
+        },
+        "freeShippingThreshold": {
+          "type": "number",
+          "description": "Subtotal threshold for complimentary shipping"
+        },
+        "flatShippingFee": {
+          "type": "number",
+          "description": "Standard shipping fee below threshold"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        }
+      },
+      "required": [
+        "whatsappNumber",
+        "supportEmail",
+        "businessAddress",
+        "instagramUrl",
+        "facebookUrl",
+        "currencySymbol",
+        "freeShippingThreshold",
+        "flatShippingFee",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Storefront product categories"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "ZevoraTech product catalog"
+    },
+    "/products/{productId}/gallery/{imageId}": {
+      "schema": { "$ref": "#/entities/ProductGalleryImage" },
+      "description": "Full HD gallery images for a product"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders placed via WhatsApp checkout (admin-only reads)"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer product reviews"
+    },
+    "/subscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/Subscriber" },
+      "description": "Newsletter email subscribers (admin-only reads)"
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Customer inquiries from Contact Us form (admin-only reads)"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Storefront settings document"
+    }
+  }
+}
