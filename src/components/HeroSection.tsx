@@ -22,8 +22,9 @@ export function HeroSection({ onShopNow, onExploreCategories }: HeroSectionProps
             Elevate Your Everyday Sound.
           </h1>
           <p className="mt-5 text-sm sm:text-base text-white/75 leading-relaxed max-w-md">
-            Precision wireless AirPods, acoustic earbuds, GaN fast chargers, and braided power
-            accessories sculpted in obsidian matte and brushed champagne gold.
+            Discover a smarter way to experience sound and technology. Explore premium audio and
+            everyday tech essentials, thoughtfully selected to bring style, comfort, and convenience
+            to your everyday life.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
